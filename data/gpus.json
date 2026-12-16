@@ -1,0 +1,122 @@
+[
+  {
+    "slug": "rtx-5060-8gb",
+    "name": "NVIDIA RTX 5060 (8GB)",
+    "vram_gb": 8,
+    "bandwidth_gbs": 448,
+    "tier": "Consumer",
+    "cloud_hourly_usd": null,
+    "buy_price_usd": 299,
+    "notes": "Entry Blackwell desktop/laptop GPU. Best with 4B–8B models at Q4_K_M or heavily offloaded MoE."
+  },
+  {
+    "slug": "rtx-4060-ti-16gb",
+    "name": "NVIDIA RTX 4060 Ti (16GB)",
+    "vram_gb": 16,
+    "bandwidth_gbs": 288,
+    "tier": "Consumer",
+    "cloud_hourly_usd": 0.22,
+    "buy_price_usd": 449,
+    "notes": "Budget 16GB local LLM favorite. Fits 14B–24B models at Q4, limited mainly by memory bandwidth."
+  },
+  {
+    "slug": "rtx-5070-12gb",
+    "name": "NVIDIA RTX 5070 (12GB)",
+    "vram_gb": 12,
+    "bandwidth_gbs": 672,
+    "tier": "Consumer",
+    "cloud_hourly_usd": null,
+    "buy_price_usd": 549,
+    "notes": "Fast GDDR7 bandwidth makes 8B–14B quantized models feel instantaneous."
+  },
+  {
+    "slug": "rtx-4090-24gb",
+    "name": "NVIDIA RTX 4090 (24GB)",
+    "vram_gb": 24,
+    "bandwidth_gbs": 1008,
+    "tier": "Consumer / Cloud",
+    "cloud_hourly_usd": 0.44,
+    "buy_price_usd": 1799,
+    "notes": "Gold standard for 24B–32B Q4 models and cost-effective cloud inference."
+  },
+  {
+    "slug": "rtx-5090-32gb",
+    "name": "NVIDIA RTX 5090 (32GB)",
+    "vram_gb": 32,
+    "bandwidth_gbs": 1792,
+    "tier": "Consumer / Cloud",
+    "cloud_hourly_usd": 0.89,
+    "buy_price_usd": 1999,
+    "notes": "Massive 1.79 TB/s bandwidth and 32GB VRAM; runs 32B models at Q4/Q6 with generous context."
+  },
+  {
+    "slug": "apple-m4-max-64gb",
+    "name": "Apple M4 Max (64GB Unified)",
+    "vram_gb": 48,
+    "bandwidth_gbs": 546,
+    "tier": "Unified Memory",
+    "cloud_hourly_usd": null,
+    "buy_price_usd": 3699,
+    "notes": "Defaults to ~75% GPU-allocatable unified memory (~48GB usable for Metal/MLX)."
+  },
+  {
+    "slug": "apple-m4-max-128gb",
+    "name": "Apple M4 Max (128GB Unified)",
+    "vram_gb": 96,
+    "bandwidth_gbs": 546,
+    "tier": "Unified Memory",
+    "cloud_hourly_usd": null,
+    "buy_price_usd": 4699,
+    "notes": "Up to ~96GB usable GPU memory; runs 70B Q4 and 109B MoE quietly on a laptop."
+  },
+  {
+    "slug": "nvidia-l4-24gb",
+    "name": "NVIDIA L4 (24GB)",
+    "vram_gb": 24,
+    "bandwidth_gbs": 300,
+    "tier": "Cloud",
+    "cloud_hourly_usd": 0.39,
+    "buy_price_usd": null,
+    "notes": "Power-efficient cloud inference card; great for 7B–14B production APIs."
+  },
+  {
+    "slug": "nvidia-l40s-48gb",
+    "name": "NVIDIA L40S (48GB)",
+    "vram_gb": 48,
+    "bandwidth_gbs": 864,
+    "tier": "Cloud",
+    "cloud_hourly_usd": 0.86,
+    "buy_price_usd": null,
+    "notes": "48GB FP8-capable workhorse for 32B FP8 or 70B Q4 single-card serving."
+  },
+  {
+    "slug": "nvidia-a100-80gb",
+    "name": "NVIDIA A100 SXM (80GB)",
+    "vram_gb": 80,
+    "bandwidth_gbs": 2039,
+    "tier": "Cloud",
+    "cloud_hourly_usd": 1.39,
+    "buy_price_usd": null,
+    "notes": "Battle-tested 80GB HBM2e GPU; fits 70B models at Q4/Q6 with high throughput."
+  },
+  {
+    "slug": "nvidia-h100-80gb",
+    "name": "NVIDIA H100 SXM (80GB)",
+    "vram_gb": 80,
+    "bandwidth_gbs": 3350,
+    "tier": "Cloud",
+    "cloud_hourly_usd": 2.39,
+    "buy_price_usd": null,
+    "notes": "Native FP8 Tensor Cores and 3.35 TB/s HBM3 bandwidth for production LLM serving."
+  },
+  {
+    "slug": "nvidia-h200-141gb",
+    "name": "NVIDIA H200 SXM (141GB)",
+    "vram_gb": 141,
+    "bandwidth_gbs": 4800,
+    "tier": "Cloud",
+    "cloud_hourly_usd": 3.49,
+    "buy_price_usd": null,
+    "notes": "141GB HBM3e fits 70B in full FP16 or 235B MoE in 4-bit on a single GPU."
+  }
+]
