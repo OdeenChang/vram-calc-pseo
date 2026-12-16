@@ -23,6 +23,7 @@ DIST_DIR = os.path.join(ROOT, "dist")
 
 SITE_NAME = "VRAMCalc.dev"
 SITE_URL = os.environ.get("SITE_URL", "https://vramcalc.example.com").rstrip("/")
+BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 GITHUB_REPO = os.environ.get("GITHUB_REPO", "OdeenChang/vram-calc-pseo")
 AFFILIATE_URL = os.environ.get("AFFILIATE_URL", "https://runpod.io")
 TODAY = date.today().isoformat()
@@ -170,6 +171,7 @@ def render_layout(title, description, canonical_path, body_html, models, gpus, d
             "defaultGpuSlug": default_gpu_slug,
             "githubRepo": GITHUB_REPO,
             "affiliateUrl": AFFILIATE_URL,
+            "basePath": BASE_PATH,
         },
         ensure_ascii=False,
     )
@@ -185,18 +187,18 @@ def render_layout(title, description, canonical_path, body_html, models, gpus, d
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:type" content="website">
-  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="{BASE_PATH}/assets/styles.css">
   {jsonld_tag}
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="/"><span class="dot"></span>{SITE_NAME}</a>
+      <a class="brand" href="{BASE_PATH}/"><span class="dot"></span>{SITE_NAME}</a>
       <nav class="nav-links">
-        <a href="/">Calculator</a>
-        <a href="/#models">Models</a>
-        <a href="/#gpus">GPUs</a>
-        <a href="/privacy.html">Privacy</a>
+        <a href="{BASE_PATH}/">Calculator</a>
+        <a href="{BASE_PATH}/#models">Models</a>
+        <a href="{BASE_PATH}/#gpus">GPUs</a>
+        <a href="{BASE_PATH}/privacy.html">Privacy</a>
       </nav>
     </div>
   </header>
@@ -208,7 +210,7 @@ def render_layout(title, description, canonical_path, body_html, models, gpus, d
   <footer>
     <div class="container footer-row">
       <div>&copy; {date.today().year} {SITE_NAME} &mdash; Exact LLM VRAM, KV Cache &amp; Cloud GPU Estimator.</div>
-      <div><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/sitemap.xml">Sitemap</a></div>
+      <div><a href="{BASE_PATH}/privacy.html">Privacy Policy</a> &middot; <a href="{BASE_PATH}/sitemap.xml">Sitemap</a></div>
     </div>
   </footer>
 
@@ -226,7 +228,7 @@ def render_layout(title, description, canonical_path, body_html, models, gpus, d
   </dialog>
 
   <script>window.VRAM_DATA = {data_blob};</script>
-  <script src="/assets/app.js"></script>
+  <script src="{BASE_PATH}/assets/app.js"></script>
 </body>
 </html>
 """
@@ -248,11 +250,11 @@ def main():
 
     # 1. Homepage
     model_tiles = "\n".join(
-        f'<a class="tile" href="/models/{m["slug"]}/"><strong>{escape(m["name"])}</strong><small>{m["params_b"]}B params &middot; Q4 ~{calc_vram_gb(m, 0.56)[3]:.1f} GB</small></a>'
+        f'<a class="tile" href="{BASE_PATH}/models/{m["slug"]}/"><strong>{escape(m["name"])}</strong><small>{m["params_b"]}B params &middot; Q4 ~{calc_vram_gb(m, 0.56)[3]:.1f} GB</small></a>'
         for m in models
     )
     gpu_tiles = "\n".join(
-        f'<a class="tile" href="/gpus/{g["slug"]}/"><strong>{escape(g["name"])}</strong><small>{g["vram_gb"]} GB VRAM &middot; {g["bandwidth_gbs"]} GB/s</small></a>'
+        f'<a class="tile" href="{BASE_PATH}/gpus/{g["slug"]}/"><strong>{escape(g["name"])}</strong><small>{g["vram_gb"]} GB VRAM &middot; {g["bandwidth_gbs"]} GB/s</small></a>'
         for g in gpus
     )
     home_body = f"""
@@ -365,7 +367,7 @@ def main():
                 bpp = 1.0 if fp8_tot <= g["vram_gb"] else 0.56
                 tps = est_tok_s(g, m, bpp, 1)
                 fit_rows.append(
-                    f'<tr><td><a href="/models/{m["slug"]}/"><strong>{escape(m["name"])}</strong></a></td><td>{best_q}</td><td>{used:.1f} GB / {g["vram_gb"]} GB</td><td>~{tps:.0f} tok/s</td></tr>'
+                    f'<tr><td><a href="{BASE_PATH}/models/{m["slug"]}/"><strong>{escape(m["name"])}</strong></a></td><td>{best_q}</td><td>{used:.1f} GB / {g["vram_gb"]} GB</td><td>~{tps:.0f} tok/s</td></tr>'
                 )
         first_fit = next((m["slug"] for m in models if calc_vram_gb(m, 0.56, 8192)[3] <= g["vram_gb"]), models[0]["slug"])
         body = f"""
@@ -433,7 +435,7 @@ def main():
 {calculator_widget(m["slug"])}
 <section class="card">
   <h2 style="margin-top:0">Related Pages</h2>
-  <p><a href="/models/{m["slug"]}/">&larr; All GPUs for {escape(m["name"])}</a> &nbsp;|&nbsp; <a href="/gpus/{g["slug"]}/">All models for {escape(g["name"])} &rarr;</a></p>
+  <p><a href="{BASE_PATH}/models/{m["slug"]}/">&larr; All GPUs for {escape(m["name"])}</a> &nbsp;|&nbsp; <a href="{BASE_PATH}/gpus/{g["slug"]}/">All models for {escape(g["name"])} &rarr;</a></p>
 </section>
 """
         path = f"/compare/{ms}-on-{gs}/"

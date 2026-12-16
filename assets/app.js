@@ -54,7 +54,7 @@
     const root = document.getElementById("vram-calc-app");
     if (!root || !window.VRAM_DATA) return;
 
-    const { models, gpus, defaultModelSlug, defaultGpuSlug, affiliateUrl } = window.VRAM_DATA;
+    const { models, gpus, defaultModelSlug, defaultGpuSlug, affiliateUrl, basePath = "" } = window.VRAM_DATA;
     const modelSel = document.getElementById("sel-model");
     const quantSel = document.getElementById("sel-quant");
     const ctxSel = document.getElementById("sel-ctx");
@@ -118,11 +118,11 @@
           const highlight = defaultGpuSlug && g.slug === defaultGpuSlug ? ' style="background:rgba(79,140,255,0.12)"' : "";
           const cta = g.cloud_hourly_usd && affiliateUrl
             ? `<a href="${affiliateUrl}" target="_blank" rel="noopener sponsored">Rent &rarr;</a>`
-            : `<a href="/gpus/${g.slug}/">Details</a>`;
+            : `<a href="${basePath}/gpus/${g.slug}/">Details</a>`;
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
-            <td${highlight}><a href="/gpus/${g.slug}/"><strong>${g.name}</strong></a></td>
+            <td${highlight}><a href="${basePath}/gpus/${g.slug}/"><strong>${g.name}</strong></a></td>
             <td${highlight}>${g.vram_gb} GB</td>
             <td${highlight}>${badge}</td>
             <td${highlight}>~${estTps.toFixed(0)} tok/s</td>
