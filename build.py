@@ -257,6 +257,14 @@ def main():
     shutil.copy2(os.path.join(ASSETS_DIR, "app.js"), os.path.join(DIST_DIR, "assets", "app.js"))
     shutil.copy2(os.path.join(ASSETS_DIR, "favicon.svg"), os.path.join(DIST_DIR, "assets", "favicon.svg"))
 
+    # Copy any root static files (e.g. Google Search Console verification, ads.txt)
+    static_dir = os.path.join(ROOT, "static")
+    if os.path.isdir(static_dir):
+        for fname in os.listdir(static_dir):
+            src = os.path.join(static_dir, fname)
+            if os.path.isfile(src):
+                shutil.copy2(src, os.path.join(DIST_DIR, fname))
+
     urls = []
 
     # 1. Homepage
