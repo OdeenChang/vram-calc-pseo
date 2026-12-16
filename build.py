@@ -26,6 +26,7 @@ SITE_URL = os.environ.get("SITE_URL", "https://vramcalc.example.com").rstrip("/"
 BASE_PATH = os.environ.get("BASE_PATH", "").rstrip("/")
 GITHUB_REPO = os.environ.get("GITHUB_REPO", "OdeenChang/vram-calc-pseo")
 AFFILIATE_URL = os.environ.get("AFFILIATE_URL", "https://runpod.io")
+ADSENSE_CLIENT = os.environ.get("ADSENSE_CLIENT", "").strip()
 TODAY = date.today().isoformat()
 
 QUANTS = [
@@ -142,7 +143,13 @@ def calculator_widget(default_model_slug, default_quant="q4_k_m", default_ctx=81
 </section>
 
 <section class="card">
-  <h2 style="margin-top:0">GPU Compatibility &amp; Cloud Cost</h2>
+  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px">
+    <h2 style="margin:0">GPU Compatibility &amp; Buy-vs-Cloud Break-Even</h2>
+    <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--muted)">
+      Daily usage (hrs/day):
+      <input id="inp-hours" type="number" min="0.5" max="24" step="0.5" value="2" style="width:74px;padding:5px 8px">
+    </label>
+  </div>
   <div class="table-scroll">
     <table>
       <thead>
@@ -152,6 +159,7 @@ def calculator_widget(default_model_slug, default_quant="q4_k_m", default_ctx=81
           <th>Fit Status</th>
           <th>Est. Speed (Batch=1)</th>
           <th>Cloud Cost</th>
+          <th>Break-Even / Mo</th>
           <th>Action</th>
         </tr>
       </thead>
@@ -187,7 +195,9 @@ def render_layout(title, description, canonical_path, body_html, models, gpus, d
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="{BASE_PATH}/assets/favicon.svg">
   <link rel="stylesheet" href="{BASE_PATH}/assets/styles.css">
+  {(f'<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={escape(ADSENSE_CLIENT)}" crossorigin="anonymous"></script>' if ADSENSE_CLIENT else '')}
   {jsonld_tag}
 </head>
 <body>
@@ -245,6 +255,7 @@ def main():
     os.makedirs(os.path.join(DIST_DIR, "assets"), exist_ok=True)
     shutil.copy2(os.path.join(ASSETS_DIR, "styles.css"), os.path.join(DIST_DIR, "assets", "styles.css"))
     shutil.copy2(os.path.join(ASSETS_DIR, "app.js"), os.path.join(DIST_DIR, "assets", "app.js"))
+    shutil.copy2(os.path.join(ASSETS_DIR, "favicon.svg"), os.path.join(DIST_DIR, "assets", "favicon.svg"))
 
     urls = []
 
@@ -263,7 +274,9 @@ def main():
   <p>Calculate exact GPU memory (weights + KV cache + CUDA overhead), MoE-aware token generation speed, and cloud hourly costs for {len(models)} open-weight models across {len(gpus)} GPUs.</p>
 </section>
 {calculator_widget(models[0]["slug"])}
-<div class="ad-slot">AdSense / Cloud GPU Affiliate Slot (Configure in build.py after approval)</div>
+<section class="card">
+  <input id="dir-search" type="text" placeholder="Filter models or GPUs (e.g. Qwen3, DeepSeek, RTX 5060, H100)...">
+</section>
 <section class="card" id="models">
   <h2 style="margin-top:0">Browse by Model ({len(models)})</h2>
   <div class="grid-links">{model_tiles}</div>
@@ -468,6 +481,15 @@ def main():
         render_layout(f"Privacy Policy | {SITE_NAME}", f"Privacy policy for {SITE_NAME}.", "/privacy.html", privacy_body, models, gpus, models[0]["slug"]),
     )
     urls.append("/privacy.html")
+
+    # 5b. 404 Page
+    notfound_body = f"""
+<section class="hero"><h1>404 &mdash; Page Not Found</h1><p>Return to the <a href="{BASE_PATH}/">LLM VRAM Calculator</a>.</p></section>
+"""
+    write_page(
+        "404.html",
+        render_layout(f"Page Not Found | {SITE_NAME}", "Page not found.", "/404.html", notfound_body, models, gpus, models[0]["slug"]),
+    )
 
     # 6. sitemap.xml & robots.txt
     sitemap_entries = "\n".join(

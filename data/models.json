@@ -1,5 +1,20 @@
 [
   {
+    "slug": "qwen3-4b",
+    "name": "Qwen3 4B",
+    "family": "Qwen",
+    "params_b": 4.0,
+    "active_params_b": 4.0,
+    "moe": false,
+    "layers": 36,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "max_context": 131072,
+    "default_context": 8192,
+    "hf_repo": "Qwen/Qwen3-4B",
+    "summary": "Fast edge-ready 4B model that runs effortlessly on 6GB–8GB laptop GPUs."
+  },
+  {
     "slug": "qwen3-8b",
     "name": "Qwen3 8B",
     "family": "Qwen",
@@ -75,6 +90,21 @@
     "summary": "Flagship open-weight MoE model requiring multi-GPU cloud nodes or high-memory unified setups."
   },
   {
+    "slug": "qwen2-5-coder-7b",
+    "name": "Qwen2.5 Coder 7B",
+    "family": "Qwen",
+    "params_b": 7.6,
+    "active_params_b": 7.6,
+    "moe": false,
+    "layers": 28,
+    "kv_heads": 4,
+    "head_dim": 128,
+    "max_context": 131072,
+    "default_context": 16384,
+    "hf_repo": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "summary": "Lightweight local coding copilot that fits easily on 8GB consumer GPUs."
+  },
+  {
     "slug": "qwen2-5-coder-32b",
     "name": "Qwen2.5 Coder 32B",
     "family": "Qwen",
@@ -135,6 +165,21 @@
     "summary": "16-expert MoE model designed to fit on a single H100 80GB GPU at 4-bit quantization."
   },
   {
+    "slug": "llama-4-maverick-17b-128e",
+    "name": "Llama 4 Maverick (400B MoE)",
+    "family": "Llama",
+    "params_b": 400.0,
+    "active_params_b": 17.0,
+    "moe": true,
+    "layers": 48,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "max_context": 1048576,
+    "default_context": 16384,
+    "hf_repo": "meta-llama/Llama-4-Maverick-17B-128E-Instruct",
+    "summary": "128-expert flagship MoE designed for multi-GPU H100/H200 clusters with fast 17B active decode."
+  },
+  {
     "slug": "deepseek-r1-distill-qwen-7b",
     "name": "DeepSeek-R1 Distill Qwen 7B",
     "family": "DeepSeek",
@@ -148,6 +193,21 @@
     "default_context": 8192,
     "hf_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
     "summary": "Lightweight distilled reasoning model that runs comfortably on 8GB consumer cards."
+  },
+  {
+    "slug": "deepseek-r1-distill-qwen-14b",
+    "name": "DeepSeek-R1 Distill Qwen 14B",
+    "family": "DeepSeek",
+    "params_b": 14.8,
+    "active_params_b": 14.8,
+    "moe": false,
+    "layers": 48,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "max_context": 131072,
+    "default_context": 8192,
+    "hf_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "summary": "Strong mid-size reasoning distill fitting neatly on 12GB–16GB consumer cards in Q4."
   },
   {
     "slug": "deepseek-r1-distill-qwen-32b",
@@ -193,6 +253,21 @@
     "default_context": 8192,
     "hf_repo": "deepseek-ai/DeepSeek-R1",
     "summary": "Full 671B MoE reasoning flagship requiring an 8x H100/H200 cluster in FP8 or 4x H200 at 4-bit."
+  },
+  {
+    "slug": "deepseek-v3-671b",
+    "name": "DeepSeek-V3 671B (MoE)",
+    "family": "DeepSeek",
+    "params_b": 671.0,
+    "active_params_b": 37.0,
+    "moe": true,
+    "layers": 61,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "max_context": 131072,
+    "default_context": 8192,
+    "hf_repo": "deepseek-ai/DeepSeek-V3",
+    "summary": "General-purpose 671B MoE base/chat flagship optimized for native FP8 serving."
   },
   {
     "slug": "gemma-3-4b",
@@ -253,6 +328,21 @@
     "default_context": 8192,
     "hf_repo": "mistralai/Mistral-Small-3.1-24B-Instruct-2503",
     "summary": "Low-latency 24B model built specifically for single 24GB GPUs and fast enterprise serving."
+  },
+  {
+    "slug": "mistral-large-2-123b",
+    "name": "Mistral Large 2 (123B)",
+    "family": "Mistral",
+    "params_b": 123.0,
+    "active_params_b": 123.0,
+    "moe": false,
+    "layers": 88,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "max_context": 131072,
+    "default_context": 8192,
+    "hf_repo": "mistralai/Mistral-Large-Instruct-2407",
+    "summary": "Enterprise 123B dense model fitting on 1x H200 141GB (FP8) or 1x A100/H100 80GB (4-bit)."
   },
   {
     "slug": "phi-4-14b",

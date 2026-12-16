@@ -102,6 +102,8 @@
 
       // Update GPU compatibility table
       const tbody = document.getElementById("gpu-fit-body");
+      const hoursPerDayEl = document.getElementById("inp-hours");
+      const hoursPerDay = hoursPerDayEl ? Math.max(0.5, parseFloat(hoursPerDayEl.value) || 2) : 2;
       if (tbody) {
         tbody.innerHTML = "";
         gpus.forEach((g) => {
@@ -109,7 +111,21 @@
           const fitsSingle = r.totalGb <= g.vram_gb;
           const tight = fitsSingle && r.totalGb > g.vram_gb * 0.9;
           const estTps = estimateTokPerSec(g, r.activeBytesGb, cardsNeeded);
-          const hourly = g.cloud_hourly_usd ? `$${(g.cloud_hourly_usd * cardsNeeded).toFixed(2)}/hr` : "Local Only";
+          const hourlyCost = g.cloud_hourly_usd ? g.cloud_hourly_usd * cardsNeeded : null;
+          const hourly = hourlyCost ? `$${hourlyCost.toFixed(2)}/hr` : "Local Only";
+
+          let breakeven = "—";
+          if (hourlyCost && g.buy_price_usd) {
+            const totalBuy = g.buy_price_usd * cardsNeeded;
+            const days = totalBuy / (hourlyCost * hoursPerDay);
+            const months = days / 30;
+            breakeven = months >= 12 ? `${(months / 12).toFixed(1)} yrs` : `${months.toFixed(1)} mo`;
+          } else if (hourlyCost) {
+            const moCost = hourlyCost * hoursPerDay * 30;
+            breakeven = `$${moCost.toFixed(0)}/mo cloud`;
+          } else if (g.buy_price_usd) {
+            breakeven = `$${(g.buy_price_usd * cardsNeeded).toLocaleString()} buy`;
+          }
 
           let badge = `<span class="badge ok">Fits 1x</span>`;
           if (tight) badge = `<span class="badge warn">Tight 1x</span>`;
@@ -127,6 +143,7 @@
             <td${highlight}>${badge}</td>
             <td${highlight}>~${estTps.toFixed(0)} tok/s</td>
             <td${highlight}>${hourly}</td>
+            <td${highlight}>${breakeven}</td>
             <td${highlight}>${cta}</td>
           `;
           tbody.appendChild(tr);
@@ -151,10 +168,24 @@
       }
     }
 
-    [modelSel, quantSel, ctxSel, batchSel, kvSel].forEach((el) => {
+    const hoursEl = document.getElementById("inp-hours");
+    [modelSel, quantSel, ctxSel, batchSel, kvSel, hoursEl].forEach((el) => {
       if (el) el.addEventListener("change", render);
+      if (el && el.tagName === "INPUT") el.addEventListener("input", render);
     });
     render();
+  }
+
+  function initDirectoryFilter() {
+    const inp = document.getElementById("dir-search");
+    if (!inp) return;
+    inp.addEventListener("input", () => {
+      const q = inp.value.trim().toLowerCase();
+      document.querySelectorAll(".tile").forEach((tile) => {
+        const text = tile.textContent.toLowerCase();
+        tile.style.display = !q || text.includes(q) ? "" : "none";
+      });
+    });
   }
 
   function initFeedbackDialog() {
@@ -182,6 +213,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initCalculator();
+    initDirectoryFilter();
     initFeedbackDialog();
   });
 })();

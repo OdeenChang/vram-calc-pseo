@@ -31,9 +31,11 @@ jobs:
 
       - name: Build static pSEO site
         env:
-          SITE_URL: "https://odeenchang.github.io/vram-calc-pseo"
-          BASE_PATH: "/vram-calc-pseo"
+          SITE_URL: ${{ vars.SITE_URL || 'https://odeenchang.github.io/vram-calc-pseo' }}
+          BASE_PATH: ${{ vars.BASE_PATH || '/vram-calc-pseo' }}
           GITHUB_REPO: "OdeenChang/vram-calc-pseo"
+          AFFILIATE_URL: ${{ vars.AFFILIATE_URL || 'https://runpod.io' }}
+          ADSENSE_CLIENT: ${{ vars.ADSENSE_CLIENT || '' }}
         run: python3 build.py
 
       - name: Setup Pages
